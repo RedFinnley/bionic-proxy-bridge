@@ -1,0 +1,23 @@
+{
+  "_comment": "Fallback option if api.githubcopilot.com still returns 403 after NODE_USE_ENV_PROXY=1. Local GitHub MCP server talks to api.github.com, not api.githubcopilot.com.",
+  "_steps": [
+    "1. Disable/remove the remote GitHub server (streamableHttp https://api.githubcopilot.com/mcp/) - do not use both at once.",
+    "2. Add an stdio MCP server with the parameters below (or insert this object into your MCP config, servers array).",
+    "3. Replace YOUR_TOKEN_HERE with your own GitHub PAT. Never commit a file containing a real token.",
+    "4. Launch Bionic via start_bionic_via_bridge.bat - the proxy env is also set on the server itself."
+  ],
+  "name": "GitHub (local)",
+  "description": "GitHub via local MCP server (api.github.com), bypassing api.githubcopilot.com blocking.",
+  "enabled": true,
+  "connection": {
+    "type": "stdio",
+    "command": "npx",
+    "args": ["-y", "@modelcontextprotocol/server-github"],
+    "env": {
+      "GITHUB_PERSONAL_ACCESS_TOKEN": "YOUR_TOKEN_HERE",
+      "HTTP_PROXY": "http://127.0.0.1:<local-port>",
+      "HTTPS_PROXY": "http://127.0.0.1:<local-port>",
+      "NODE_USE_ENV_PROXY": "1"
+    }
+  }
+}
